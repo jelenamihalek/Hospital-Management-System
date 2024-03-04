@@ -32,7 +32,7 @@ public class Odeljenje implements Serializable {
 	private Bolnica bolnica;
 	
 	@OneToMany(mappedBy = "odeljenje")
-	private  List<Odeljenje>odeljenja;
+	private  List<Pacijent>pacijenti;
 	
 	
 	public Odeljenje() {

@@ -25,7 +25,7 @@ public class Dijagnoza implements Serializable {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "DIJAGNOZA_SEQ_GEN")
 	private int id;
 	private String naziv;
-	private String adresa;
+	private String opis;
 	private String oznaka;
 	
 	@OneToMany(mappedBy = "dijagnoza")
@@ -39,10 +39,10 @@ public class Dijagnoza implements Serializable {
 
 
 
-	public Dijagnoza(int id, String naziv, String adresa, String oznaka) {
+	public Dijagnoza(int id, String naziv, String opis, String oznaka) {
 		this.id = id;
 		this.naziv = naziv;
-		this.adresa = adresa;
+		this.opis = opis;
 		this.oznaka = oznaka;
 	}
 
@@ -73,13 +73,13 @@ public class Dijagnoza implements Serializable {
 
 
 	public String getAdresa() {
-		return adresa;
+		return opis;
 	}
 
 
 
-	public void setAdresa(String adresa) {
-		this.adresa = adresa;
+	public void setOpis(String opis) {
+		this.opis = opis;
 	}
 
 
