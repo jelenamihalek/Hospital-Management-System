@@ -61,4 +61,10 @@ public class PacijentServiceImpl implements PacijentService {
 		return repo.findByDijagnoza(dijagnoza);
 	}
 
+	@Override
+	public Optional<Pacijent> findById(int id) {
+		// TODO Auto-generated method stub
+		return repo.findById(id);
+	}
+
 }

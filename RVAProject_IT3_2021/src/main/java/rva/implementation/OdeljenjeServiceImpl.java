@@ -56,4 +56,9 @@ public class OdeljenjeServiceImpl implements OdeljenjeService {
 		return repo.findByBolnica(bolnica);
 	}
 
+	@Override
+	public Optional<Odeljenje> findById(int id) {
+		return repo.findById(id);
+	}
+
 }

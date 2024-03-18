@@ -52,4 +52,10 @@ public class DijagnozaServiceImpl implements DijagnozaService {
 		return repo.findByNazivContainingIgnoreCase(naziv);
 	}
 
+	@Override
+	public Optional<Dijagnoza> findById(int id) {
+		// TODO Auto-generated method stub
+		return repo.findById(id);
+	}
+
 }

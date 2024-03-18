@@ -73,6 +73,21 @@ public class Pacijent implements Serializable {
 	public Date getDatumRodjenja() {
 		return datumRodjenja;
 	}
+	public Odeljenje getOdeljenje() {
+		return odeljenje;
+	}
+	public void setOdeljenje(Odeljenje odeljenje) {
+		this.odeljenje = odeljenje;
+	}
+	public Dijagnoza getDijagnoza() {
+		return dijagnoza;
+	}
+	public void setDijagnoza(Dijagnoza dijagnoza) {
+		this.dijagnoza = dijagnoza;
+	}
+	public void setDatumRodjenja(Date datumRodjenja) {
+		this.datumRodjenja = datumRodjenja;
+	}
 	
 	
 	

@@ -49,4 +49,10 @@ public class BolnicaServiceImpl implements BolnicaService{
 	public List<Bolnica> getBolniceByBudzet(double budzet) {
 		return repo.findByBudzetGreaterThanOrderByBudzetDesc(budzet);
 	}
+
+	@Override
+	public Optional<Bolnica> findById(int id) {
+		// TODO Auto-generated method stub
+		return repo.findById(id);
+	}
 }

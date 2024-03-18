@@ -3,6 +3,11 @@ package rva.models;
 import java.io.Serializable;
 import java.util.List;
 
+
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -28,7 +33,8 @@ public class Dijagnoza implements Serializable {
 	private String opis;
 	private String oznaka;
 	
-	@OneToMany(mappedBy = "dijagnoza")
+	@OneToMany(mappedBy = "dijagnoza", cascade = CascadeType.REMOVE)
+	@JsonIgnore
 	private  List<Pacijent>pacijenti;
 	
 	
@@ -92,6 +98,24 @@ public class Dijagnoza implements Serializable {
 
 	public void setOznaka(String oznaka) {
 		this.oznaka = oznaka;
+	}
+
+
+
+	public List<Pacijent> getPacijenti() {
+		return pacijenti;
+	}
+
+
+
+	public void setPacijenti(List<Pacijent> pacijenti) {
+		this.pacijenti = pacijenti;
+	}
+
+
+
+	public String getOpis() {
+		return opis;
 	}
 	
 	

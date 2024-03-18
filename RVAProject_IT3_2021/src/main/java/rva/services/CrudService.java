@@ -7,6 +7,8 @@ public interface CrudService<T> {
 
 	List<T>getAll();
 	
+	Optional<T>findById(int id);
+	
 	boolean existsById(int id);
 	
 	T create(T t);
