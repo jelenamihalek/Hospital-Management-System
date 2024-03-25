@@ -121,7 +121,7 @@ class DijagnozaControllerIntegrationTests {
 		@Test
 		@Order(5)
 		void testUpdateDijagnoza() {
-				Dijagnoza dijagnoza=new Dijagnoza();
+			Dijagnoza dijagnoza=new Dijagnoza();
 			dijagnoza.setNaziv("put dijagnoza");
 			dijagnoza.setOpis("put oznaka");
 			dijagnoza.setOznaka("Oznaka put");
@@ -149,8 +149,47 @@ class DijagnozaControllerIntegrationTests {
 		assertEquals(200,response.getStatusCode().value());
 		assertTrue(response.getBody().contains("has been deleted"));
 	}
-			
+	
+	@Test
+	@Order(7)
+	void testGetDijagnozaByOpis() {
+		String opis="bol i suze u oku";
+		ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/opis/"+opis , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Dijagnoza>dijagnoze=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(dijagnoze.get(0));
+		for(Dijagnoza d : dijagnoze) {
+			assertTrue(d.getOpis().contains(opis));
 		}
+	}
+	
+	@Test
+	@Order(8)
+	void testGetDijagnozaByOznaka() {
+		String oznaka="OO";
+		ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/oznaka/"+oznaka , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Dijagnoza>dijagnoze=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(dijagnoze.get(0));
+		for(Dijagnoza d : dijagnoze) {
+			assertTrue(d.getOznaka().contains(oznaka));
+		}
+	}
+			
+
+}
 		
 
 

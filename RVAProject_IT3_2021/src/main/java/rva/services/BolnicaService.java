@@ -10,4 +10,6 @@ import rva.models.Bolnica;
 public interface BolnicaService extends CrudService<Bolnica> {
 
 	List<Bolnica>getBolniceByBudzet(double budzet);
+	List<Bolnica>getBolniceByNaziv(String naziv);
+	List<Bolnica> getBolnicaByAdresa(String adresa);
 }

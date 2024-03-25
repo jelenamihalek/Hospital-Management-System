@@ -1,5 +1,6 @@
 package rva.services;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -12,6 +13,9 @@ import rva.models.Pacijent;
 public interface PacijentService extends CrudService<Pacijent> {
 
 	List<Pacijent> getByZdrOsiguranje(boolean zdrOsiguranje);
-	List<Pacijent>getByForeignKey(Odeljenje odeljenje);
-	List<Pacijent>getByForeignKey(Dijagnoza dijagnoza);
+	List<Pacijent> getByIme(String ime);
+	List<Pacijent> getByPrezime(String prezime);
+	List<Pacijent> getByDatumRodjenja(Date datum);
+	List<Pacijent>getByForeignKeyOdeljenje(Odeljenje odeljenje);
+	List<Pacijent>getByForeignKeyDijagnoza(Dijagnoza dijagnoza);
 }

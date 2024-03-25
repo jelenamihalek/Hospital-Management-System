@@ -57,6 +57,28 @@ public class DijagnozaController {
 		
 	}
 	
+	@GetMapping("/dijagnoza/opis/{opis}")
+	public ResponseEntity<?>getDijagnozaByOpis(@PathVariable String opis){
+		List<Dijagnoza>dijagnoze=service.getDijagnozeByNaziv(opis);
+		if(dijagnoze.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested name: "+opis+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(dijagnoze);
+		
+	}
+	
+	@GetMapping("/dijagnoza/oznaka/{oznaka}")
+	public ResponseEntity<?>getDijagnozaByOznaka(@PathVariable String oznaka){
+		List<Dijagnoza>dijagnoze=service.getDijagnozeByOznaka(oznaka);
+		if(dijagnoze.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested name: "+oznaka+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(dijagnoze);
+		
+	}
+	
 	@PostMapping("/dijagnoza")
 	public ResponseEntity<?>createDijagnoza(@RequestBody Dijagnoza dijagnoza){
 		

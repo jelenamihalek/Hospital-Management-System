@@ -13,5 +13,6 @@ import rva.models.Odeljenje;
 public interface OdeljenjeRepository extends JpaRepository<Odeljenje,Integer>  {
 
 	List<Odeljenje> findByNazivContainingIgnoreCase(String naziv);
+	List<Odeljenje> findByLokacijaContainingIgnoreCase(String lokacija);
 	List<Odeljenje> findByBolnica(Bolnica bolnica);
 }

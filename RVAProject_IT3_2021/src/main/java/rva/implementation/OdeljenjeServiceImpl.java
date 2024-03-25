@@ -61,4 +61,10 @@ public class OdeljenjeServiceImpl implements OdeljenjeService {
 		return repo.findById(id);
 	}
 
+	@Override
+	public List<Odeljenje> getOdeljenjaByLokacija(String lokacija) {
+		// TODO Auto-generated method stub
+		return repo.findByLokacijaContainingIgnoreCase(lokacija);
+	}
+
 }

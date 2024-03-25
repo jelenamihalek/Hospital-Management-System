@@ -149,6 +149,44 @@ class BolnicaControllerIntegrationTest {
 		assertTrue(response.getBody().contains("has been deleted"));
 	}
 	
+	@Test
+	@Order(7)
+	void testGetBolnicaByNaziv() {
+		String naziv="Poliklinika";
+		ResponseEntity<List<Bolnica>>response=template.exchange("/bolnica/naziv/"+naziv , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Bolnica>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Bolnica>bolnice=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(bolnice.get(0));
+		for(Bolnica b :bolnice) {
+			assertTrue(b.getNaziv().contains(naziv));		
+		}
+	}
+	
+	@Test
+	@Order(8)
+	void testGetBolnicaByAdresa() {
+		String adresa="Bulevar";
+		ResponseEntity<List<Bolnica>>response=template.exchange("/bolnica/adresa/"+adresa , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Bolnica>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Bolnica>bolnice=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(bolnice.get(0));
+		for(Bolnica b :bolnice) {
+			assertTrue(b.getAdresa().contains(adresa));		
+		}
+	}
+	
 	
 
 

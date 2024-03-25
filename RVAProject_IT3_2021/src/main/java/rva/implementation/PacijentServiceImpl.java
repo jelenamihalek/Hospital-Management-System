@@ -1,5 +1,6 @@
 package rva.implementation;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,20 +52,41 @@ public class PacijentServiceImpl implements PacijentService {
 		return repo.findByZdrOsiguranjeEquals(zdrOsiguranje);
 	}
 
-	@Override
-	public List<Pacijent> getByForeignKey(Odeljenje odeljenje) {
-		return repo.findByOdeljenje(odeljenje);
-	}
-
-	@Override
-	public List<Pacijent> getByForeignKey(Dijagnoza dijagnoza) {
-		return repo.findByDijagnoza(dijagnoza);
-	}
 
 	@Override
 	public Optional<Pacijent> findById(int id) {
 		// TODO Auto-generated method stub
 		return repo.findById(id);
+	}
+
+	@Override
+	public List<Pacijent> getByIme(String ime) {
+		// TODO Auto-generated method stub
+		return repo.findByIme(ime);
+	}
+
+	@Override
+	public List<Pacijent> getByPrezime(String prezime) {
+		// TODO Auto-generated method stub
+		return repo.findByPrezime(prezime);
+	}
+
+	@Override
+	public List<Pacijent> getByDatumRodjenja(Date datum) {
+		// TODO Auto-generated method stub
+		return repo.findByDatumRodjenja(datum);
+	}
+
+	@Override
+	public List<Pacijent> getByForeignKeyOdeljenje(Odeljenje odeljenje) {
+		// TODO Auto-generated method stub
+		return repo.findByOdeljenje(odeljenje);
+	}
+
+	@Override
+	public List<Pacijent> getByForeignKeyDijagnoza(Dijagnoza dijagnoza) {
+		// TODO Auto-generated method stub
+		return repo.findByDijagnoza(dijagnoza);
 	}
 
 }

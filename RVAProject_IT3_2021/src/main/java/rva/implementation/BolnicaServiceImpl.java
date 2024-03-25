@@ -55,4 +55,18 @@ public class BolnicaServiceImpl implements BolnicaService{
 		// TODO Auto-generated method stub
 		return repo.findById(id);
 	}
+
+	@Override
+	public List<Bolnica> getBolniceByNaziv(String naziv) {
+		// TODO Auto-generated method stub
+		return repo.findByNazivContainingIgnoreCase(naziv);
+	}
+
+	@Override
+	public List<Bolnica> getBolnicaByAdresa(String adresa) {
+		// TODO Auto-generated method stub
+		return repo.findByAdresaContainingIgnoreCase(adresa);
+	}
+
+	
 }

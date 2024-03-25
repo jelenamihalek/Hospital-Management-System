@@ -56,6 +56,17 @@ public class OdeljenjeController {
 		
 	}
 	
+	@GetMapping("/odeljenje/lokacija/{lokacija}")
+	public ResponseEntity<?>getBolnicaByLokacija(@PathVariable String lokacija){
+		List<Odeljenje>odeljenja=service.getOdeljenjaByLokacija(lokacija);
+		if(odeljenja.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested naziv: "+lokacija+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(odeljenja);
+		
+	}
+	
 	@PostMapping("/odeljenje")
 	public ResponseEntity<?>createOdeljenje(@RequestBody Odeljenje odeljenje){
 		
@@ -63,7 +74,7 @@ public class OdeljenjeController {
 				return ResponseEntity.status(409).body("Resource already exists");
 			}
 			Odeljenje savedOdeljenje=service.create(odeljenje);
-			URI uri=URI.create("/odeljenje/id/"+savedOdeljenje);
+			URI uri=URI.create("/odeljenje/id/"+savedOdeljenje.getId());
 			return ResponseEntity.created(uri).body(savedOdeljenje);
 		
 	}

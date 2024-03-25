@@ -58,4 +58,16 @@ public class DijagnozaServiceImpl implements DijagnozaService {
 		return repo.findById(id);
 	}
 
+	@Override
+	public List<Dijagnoza> getDijagnozeByOpis(String opis) {
+		// TODO Auto-generated method stub
+		return repo.findByOpisContainingIgnoreCase(opis);
+	}
+
+	@Override
+	public List<Dijagnoza> getDijagnozeByOznaka(String oznaka) {
+		// TODO Auto-generated method stub
+		return repo.findByOznakaContainingIgnoreCase(oznaka);
+	}
+
 }

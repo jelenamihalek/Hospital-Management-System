@@ -1,5 +1,6 @@
 package rva.repository;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,4 +16,7 @@ public interface PacijentRepository extends JpaRepository<Pacijent,Integer>  {
 	List<Pacijent> findByZdrOsiguranjeEquals(boolean ZdrOsiguranje);
 	List<Pacijent> findByOdeljenje(Odeljenje odeljenje);
 	List<Pacijent> findByDijagnoza(Dijagnoza dijagnoza); 
+	List<Pacijent> findByIme(String ime);
+	List<Pacijent> findByPrezime(String prezime);
+	List<Pacijent> findByDatumRodjenja(Date datumRodjenja);
 }

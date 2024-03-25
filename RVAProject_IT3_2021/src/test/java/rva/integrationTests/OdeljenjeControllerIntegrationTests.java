@@ -91,64 +91,98 @@ class OdeljenjeControllerIntegrationTests {
 		assertEquals(200,statusCode);
 		assertNotNull(odeljenja.get(0));
 		for(Odeljenje o:odeljenja) {
-		//	assertTrue(o.getNaziv()>naziv);
+		assertTrue(o.getNaziv().contains(naziv));
 		}
 	}
 	
 	@Test
 	@Order(4)
-	void testCreateBolnica() {
-		Bolnica bolnica=new Bolnica();
-		bolnica.setNaziv("Post naziv");
-		bolnica.setAdresa("Post adresa");
-		bolnica.setBudzet(200000);
+	void testCreateOdeljenje() {
+		Odeljenje odeljenje=new Odeljenje();
+		odeljenje.setNaziv("Post naziv");
+		odeljenje.setLokacija("Post lokacija");
 		
-		HttpEntity<Bolnica> entity=new HttpEntity<Bolnica>(bolnica);
+		HttpEntity<Odeljenje> entity=new HttpEntity<Odeljenje>(odeljenje);
 		createHighestId();
 		
-		ResponseEntity<Bolnica>response=template.exchange("/bolnica",HttpMethod.POST,
-				entity,Bolnica.class);
-		
+		ResponseEntity<Odeljenje>response=template.exchange("/odeljenje",HttpMethod.POST,
+				entity,Odeljenje.class);
+	
 		assertEquals(201,response.getStatusCode().value());
-		assertEquals("/bolnica/id/"+highestId,response.getHeaders().getLocation().getPath());
+		assertEquals("/odeljenje/id/"+highestId,response.getHeaders().getLocation().getPath());
 		
-		assertEquals(bolnica.getNaziv(),response.getBody().getNaziv());
-		assertEquals(bolnica.getAdresa(),response.getBody().getAdresa());
-		assertEquals(bolnica.getBudzet(),response.getBody().getBudzet());
+		assertEquals(odeljenje.getNaziv(),response.getBody().getNaziv());
+		assertEquals(odeljenje.getLokacija(),response.getBody().getLokacija());
 	}
 	
 	@Test
 	@Order(5)
-	void testUpdateBolnica() {
-		Bolnica bolnica=new Bolnica();
-		bolnica.setNaziv("put naziv");
-		bolnica.setAdresa("put adresa");
-		bolnica.setBudzet(200000);
+	void testUpdateOdeljenje() {
+		Odeljenje odeljenje=new Odeljenje();
+		odeljenje.setNaziv("put naziv");
+		odeljenje.setLokacija("put lokacija");
+	
 		
-		HttpEntity<Bolnica> entity=new HttpEntity<Bolnica>(bolnica);
+		HttpEntity<Odeljenje> entity=new HttpEntity<Odeljenje>(odeljenje);
 		getHighestId();
 		
-		ResponseEntity<Bolnica>response=template.exchange("/bolnica/id/"+highestId,HttpMethod.PUT,
-				entity,Bolnica.class);
+		ResponseEntity<Odeljenje>response=template.exchange("/odeljenje/id/"+highestId,HttpMethod.PUT,
+				entity,Odeljenje.class);
 		
 		assertEquals(200,response.getStatusCode().value());
 		
-		assertEquals(bolnica.getNaziv(),response.getBody().getNaziv());
-		assertEquals(bolnica.getAdresa(),response.getBody().getAdresa());
-		assertEquals(bolnica.getBudzet(),response.getBody().getBudzet());
+		assertEquals(odeljenje.getNaziv(),response.getBody().getNaziv());
+		assertEquals(odeljenje.getLokacija(),response.getBody().getLokacija());
 	
 	}
 	
 	@Test
 	@Order(6)
-	void testDeleteBolnica() {
+	void testDeleteOdeljenje() {
 		getHighestId();
-		ResponseEntity<String>response=template.exchange("/bolnica/id/"+highestId,HttpMethod.DELETE,
+		ResponseEntity<String>response=template.exchange("/odeljenje/id/"+highestId,HttpMethod.DELETE,
 				null,String.class);
 		assertEquals(200,response.getStatusCode().value());
 		assertTrue(response.getBody().contains("has been deleted"));
 	}
 	
+	@Test
+	@Order(7)
+	void testGetOdeljenjeByLokacija() {
+		String lokacija ="sprat";
+		ResponseEntity<List<Odeljenje>>response=template.exchange("/odeljenje/lokacija/"+lokacija , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Odeljenje>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Odeljenje>odeljenja=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(odeljenja.get(0));
+		for(Odeljenje o:odeljenja) {
+		assertTrue(o.getLokacija().contains(lokacija));
+		}
+	}
+	
+	/*@Test
+	@Order(7)
+	void testGetOdeljenjeByOdeljenje() {
+		String lokacija ="treci";
+		ResponseEntity<List<Odeljenje>>response=template.exchange("/odeljenje/lokacija/"+lokacija , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Odeljenje>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Odeljenje>odeljenja=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(odeljenja.get(0));
+		for(Odeljenje o:odeljenja) {
+		assertTrue(o.getLokacija().contains(lokacija));
+		}
+	}*/
 	
 
 }

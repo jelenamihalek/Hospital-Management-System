@@ -11,5 +11,6 @@ import rva.models.Odeljenje;
 public interface OdeljenjeService extends CrudService<Odeljenje> {
 
 	List<Odeljenje>getOdeljenjaByNaziv(String naziv);
+	List<Odeljenje>getOdeljenjaByLokacija(String lokacija);
 	List<Odeljenje> getByForeignKey(Bolnica bolnica);
 }

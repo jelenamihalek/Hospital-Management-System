@@ -51,6 +51,29 @@ public class BolnicaController {
 		
 	}
 	
+	
+	@GetMapping("/bolnica/naziv/{naziv}")
+	public ResponseEntity<?>getBolnicaByNaziv(@PathVariable String naziv){
+		List<Bolnica>bolnice=service.getBolniceByNaziv(naziv);
+		if(bolnice.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested naziv: "+naziv+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(bolnice);
+		
+	}
+	
+	@GetMapping("/bolnica/adresa/{adresa}")
+	public ResponseEntity<?>getBolnicaByAdresa(@PathVariable String adresa){
+		List<Bolnica>bolnice=service.getBolnicaByAdresa(adresa);
+		if(bolnice.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested adresa: "+adresa+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(bolnice);
+		
+	}
+	
 	@PostMapping("/bolnica")
 	public ResponseEntity<?>createBolnica(@RequestBody Bolnica bolnica){
 		

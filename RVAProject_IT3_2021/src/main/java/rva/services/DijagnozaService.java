@@ -11,4 +11,7 @@ public interface DijagnozaService extends CrudService<Dijagnoza> {
 
 	
 	List<Dijagnoza>getDijagnozeByNaziv(String naziv);
+	List<Dijagnoza>getDijagnozeByOpis(String opis);
+	List<Dijagnoza>getDijagnozeByOznaka(String oznaka);
+
 }

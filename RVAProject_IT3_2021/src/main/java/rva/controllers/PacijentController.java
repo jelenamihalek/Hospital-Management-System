@@ -1,6 +1,7 @@
 package rva.controllers;
 
 import java.net.URI;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,11 +15,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import rva.models.Bolnica;
 import rva.models.Dijagnoza;
 import rva.models.Odeljenje;
 import rva.models.Pacijent;
-import rva.services.BolnicaService;
 import rva.services.DijagnozaService;
 import rva.services.OdeljenjeService;
 import rva.services.PacijentService;
@@ -65,6 +64,39 @@ public class PacijentController {
 		
 	}
 	
+	@GetMapping("/pacijent/ime/{ime}")
+	public ResponseEntity<?>getPacijentByIme(@PathVariable String ime){
+		List<Pacijent>pacijenti=service.getByIme(ime);
+		if(pacijenti.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested ime: "+ime+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(pacijenti);
+		
+	}
+	
+	@GetMapping("/pacijent/prezime/{prezime}")
+	public ResponseEntity<?>getPacijentByPrezime(@PathVariable String prezime){
+		List<Pacijent>pacijenti=service.getByPrezime(prezime);
+		if(pacijenti.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested prezime: "+prezime+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(pacijenti);
+		
+	}
+	
+	@GetMapping("/pacijent/datumrodjenja/{datumrodjenja}")
+	public ResponseEntity<?>getPacijentByDatumRodjenja(@PathVariable Date datumrodjenja){
+		List<Pacijent>pacijenti=service.getByDatumRodjenja(datumrodjenja);
+		if(pacijenti.isEmpty()) {
+			return ResponseEntity.status(404).body("Resource with requested datumrodjenja: "+datumrodjenja+" does not exist!");
+			
+		}
+		return ResponseEntity.ok(pacijenti);
+		
+	}
+	
 	@PostMapping("/pacijent")
 	public ResponseEntity<?>createBolnica(@RequestBody Pacijent pacijent){
 		
@@ -72,7 +104,7 @@ public class PacijentController {
 				return ResponseEntity.status(409).body("Resource already exists");
 			}
 			Pacijent savedPacijent=service.create(pacijent);
-			URI uri=URI.create("/bonica/id/"+savedPacijent);
+			URI uri=URI.create("/pacijent/id/"+savedPacijent.getId());
 			return ResponseEntity.created(uri).body(savedPacijent);
 		
 	}
@@ -111,7 +143,7 @@ public class PacijentController {
 		
 		if(dijagnoza.isPresent()) {
 		
-		List<Pacijent> pacijent=service.getByForeignKey(dijagnoza.get());
+		List<Pacijent> pacijent=service.getByForeignKeyDijagnoza(dijagnoza.get());
 		if(pacijent.isEmpty()) {
 			return ResponseEntity.status(404).body("Resource with foreign key : "+foreignKey+" does not exist!");
 			
@@ -129,7 +161,7 @@ public class PacijentController {
 		
 		if(odeljenje.isPresent()) {
 		
-		List<Pacijent> pacijent=service.getByForeignKey(odeljenje.get());
+		List<Pacijent> pacijent=service.getByForeignKeyOdeljenje(odeljenje.get());
 		if(pacijent.isEmpty()) {
 			return ResponseEntity.status(404).body("Resource with foreign key : "+foreignKey+" does not exist!");
 			

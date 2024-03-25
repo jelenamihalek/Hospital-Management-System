@@ -11,5 +11,8 @@ import rva.models.Bolnica;
 public interface BolnicaRepository extends JpaRepository<Bolnica,Integer> {
 
 	List<Bolnica> findByBudzetGreaterThanOrderByBudzetDesc(double budzet);
+	List<Bolnica> findByNazivContainingIgnoreCase(String naziv);
+	List<Bolnica>  findByAdresaContainingIgnoreCase(String adresa);
+
 	
 }
