@@ -58,7 +58,7 @@ public class BolnicaController {
 				return ResponseEntity.status(409).body("Resource already exists");
 			}
 			Bolnica savedBolnica=service.create(bolnica);
-			URI uri=URI.create("/bolnica/id/"+savedBolnica);
+			URI uri=URI.create("/bolnica/id/"+savedBolnica.getId());
 			return ResponseEntity.created(uri).body(savedBolnica);
 		
 	}

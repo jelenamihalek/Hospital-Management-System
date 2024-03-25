@@ -64,7 +64,7 @@ public class DijagnozaController {
 				return ResponseEntity.status(409).body("Resource already exists");
 			}
 			Dijagnoza savedDijagnoza=service.create(dijagnoza);
-			URI uri=URI.create("/dijagnoza/id/"+savedDijagnoza);
+			URI uri=URI.create("/dijagnoza/id/"+savedDijagnoza.getId());
 			return ResponseEntity.created(uri).body(savedDijagnoza);
 		
 	}
