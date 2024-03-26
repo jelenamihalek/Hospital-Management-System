@@ -14,21 +14,14 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import rva.models.Bolnica;
 import rva.models.Dijagnoza;
-import rva.models.Odeljenje;
-import rva.models.Pacijent;
-import rva.services.BolnicaService;
 import rva.services.DijagnozaService;
 
 @RestController
 public class DijagnozaController {
 	
 	@Autowired
-	private DijagnozaService service;
-	@Autowired
-	private BolnicaService bolnicaService;
-	
+	private DijagnozaService service;	
 	@GetMapping("/dijagnoza")//ovo je skraceno
 //	@RequestMapping (method=RequestMethod.GET,path="/bolnica")
 	
@@ -59,7 +52,7 @@ public class DijagnozaController {
 	
 	@GetMapping("/dijagnoza/opis/{opis}")
 	public ResponseEntity<?>getDijagnozaByOpis(@PathVariable String opis){
-		List<Dijagnoza>dijagnoze=service.getDijagnozeByNaziv(opis);
+		List<Dijagnoza>dijagnoze=service.getDijagnozeByOpis(opis);
 		if(dijagnoze.isEmpty()) {
 			return ResponseEntity.status(404).body("Resource with requested name: "+opis+" does not exist!");
 			

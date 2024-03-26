@@ -2,8 +2,11 @@ package rva.integrationTests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Date;
 
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -78,7 +81,7 @@ class PacijentControllerIntegrationTests {
 	@Test
 	@Order(3)
 	void testGetPacijentByIme() {
-		String ime ="Jelena";
+		String ime ="ena";
 		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/ime/"+ime , HttpMethod.GET,
 				null,new ParameterizedTypeReference<List<Pacijent>>() {});
 		
@@ -124,7 +127,7 @@ class PacijentControllerIntegrationTests {
 		//pacijent.setDatumRodjenja(new Date(2022,03,03));
 		
 		HttpEntity<Pacijent> entity=new HttpEntity<Pacijent>(pacijent);
-		createHighestId();
+		getHighestId();
 		
 		ResponseEntity<Pacijent>response=template.exchange("/pacijent/id/"+highestId,HttpMethod.PUT,
 				entity,Pacijent.class);
@@ -148,7 +151,7 @@ class PacijentControllerIntegrationTests {
 	@Test
 	@Order(7)
 	void testGetPacijentByPrezime() {
-		String prezime ="jovanovic";
+		String prezime ="ovic";
 		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/prezime/"+prezime , HttpMethod.GET,
 				null,new ParameterizedTypeReference<List<Pacijent>>() {});
 		
@@ -164,11 +167,13 @@ class PacijentControllerIntegrationTests {
 		}
 	}
 	
-	/*@Test
-	@Order(7)
+	///DA LI MOZE OVAKO?
+	@Test
+	@Order(8)
 	void testGetPacijentByDatumRodjenja() {
-		Date datum ="2022/03/03";
-		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/datum/"+datum , HttpMethod.GET,
+		LocalDate datum = LocalDate.now();
+		 Date datumZaTestiranje = java.sql.Date.valueOf(datum);
+		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/datumRodjenja/"+datumZaTestiranje , HttpMethod.GET,
 				null,new ParameterizedTypeReference<List<Pacijent>>() {});
 		
 		int statusCode=response.getStatusCode().value();
@@ -179,9 +184,68 @@ class PacijentControllerIntegrationTests {
 		assertEquals(200,statusCode);
 		assertNotNull(pacijenti.get(0));
 		for(Pacijent p:pacijenti) {
-		//assertTrue(p.getPrezime().contains(prezime));
+			 assertTrue(p.getDatumRodjenja().before(datumZaTestiranje));
 		}
-	}*/
+	}
+	
+	@Test
+	@Order(9)
+	void testGetPacijentByDijagnoza() {
+		int foreignKey=1;
+		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/dijagnoza/"+foreignKey , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Pacijent>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Pacijent>pacijenti=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(pacijenti.get(0));
+		for(Pacijent p:pacijenti) {
+		assertTrue(p.getDijagnoza().getId()==foreignKey);
+		}
+	}
+	
+	@Test
+	@Order(10)
+	void testGetPacijentByOdeljenje() {
+	
+		int foreignKey=1;
+		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/odeljenje/"+foreignKey , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Pacijent>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Pacijent>pacijenti=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(pacijenti.get(0));
+		for(Pacijent p:pacijenti) {
+		assertTrue(p.getOdeljenje().getId()==foreignKey);
+		}
+	}
+	
+	@Test
+	@Order(11)
+	void testGetPacijentByZdrOsiguranje() {
+	
+		boolean vrednost=true;
+		ResponseEntity<List<Pacijent>>response=template.exchange("/pacijent/zdrOsiguranje/"+vrednost , HttpMethod.GET,
+				null,new ParameterizedTypeReference<List<Pacijent>>() {});
+		
+		int statusCode=response.getStatusCode().value();
+		
+	
+		List<Pacijent>pacijenti=response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(pacijenti.get(0));
+		for(Pacijent p:pacijenti) {
+		assertTrue(p.isZdrOsiguranje());
+		}
+	}
 	
 
 }

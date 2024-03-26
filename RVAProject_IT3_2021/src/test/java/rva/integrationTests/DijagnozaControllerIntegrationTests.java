@@ -17,7 +17,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 
-import rva.models.Bolnica;
 import rva.models.Dijagnoza;
 
 @SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -118,8 +117,47 @@ class DijagnozaControllerIntegrationTests {
 			assertEquals(dijagnoza.getOznaka(),response.getBody().getOznaka());
 		}
 		
+		
 		@Test
 		@Order(5)
+		void testGetDijagnozaByOpis() {
+			String opis="nadimanje";
+			ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/opis/"+opis , HttpMethod.GET,
+					null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
+			
+			int statusCode=response.getStatusCode().value();
+			
+		
+			List<Dijagnoza>dijagnoze=response.getBody();
+			
+			assertEquals(200,statusCode);
+			assertNotNull(dijagnoze.get(0));
+			for(Dijagnoza d : dijagnoze) {
+				assertTrue(d.getOpis().contains(opis));
+			}
+		}
+		
+		@Test
+		@Order(6)
+		void testGetDijagnozaByOznaka() {
+			String oznaka="OO";
+			ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/oznaka/"+oznaka , HttpMethod.GET,
+					null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
+			
+			int statusCode=response.getStatusCode().value();
+			
+		
+			List<Dijagnoza>dijagnoze=response.getBody();
+			
+			assertEquals(200,statusCode);
+			assertNotNull(dijagnoze.get(0));
+			for(Dijagnoza d : dijagnoze) {
+				assertTrue(d.getOznaka().contains(oznaka));
+			}
+		}
+		
+		@Test
+		@Order(7)
 		void testUpdateDijagnoza() {
 			Dijagnoza dijagnoza=new Dijagnoza();
 			dijagnoza.setNaziv("put dijagnoza");
@@ -127,7 +165,7 @@ class DijagnozaControllerIntegrationTests {
 			dijagnoza.setOznaka("Oznaka put");
 			
 			HttpEntity<Dijagnoza> entity=new HttpEntity<Dijagnoza>(dijagnoza);
-			createHighestId();
+			getHighestId();
 			
 			ResponseEntity<Dijagnoza>response=template.exchange("/dijagnoza/id/"+highestId,HttpMethod.PUT,
 					entity,Dijagnoza.class);
@@ -141,7 +179,7 @@ class DijagnozaControllerIntegrationTests {
 		}
 		
 	@Test
-	@Order(6)
+	@Order(8)
 	void testDeleteDijagnoza() {
 		getHighestId();
 		ResponseEntity<String>response=template.exchange("/dijagnoza/id/"+highestId,HttpMethod.DELETE,
@@ -149,44 +187,7 @@ class DijagnozaControllerIntegrationTests {
 		assertEquals(200,response.getStatusCode().value());
 		assertTrue(response.getBody().contains("has been deleted"));
 	}
-	
-	@Test
-	@Order(7)
-	void testGetDijagnozaByOpis() {
-		String opis="bol i suze u oku";
-		ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/opis/"+opis , HttpMethod.GET,
-				null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
-		
-		int statusCode=response.getStatusCode().value();
-		
-	
-		List<Dijagnoza>dijagnoze=response.getBody();
-		
-		assertEquals(200,statusCode);
-		assertNotNull(dijagnoze.get(0));
-		for(Dijagnoza d : dijagnoze) {
-			assertTrue(d.getOpis().contains(opis));
-		}
-	}
-	
-	@Test
-	@Order(8)
-	void testGetDijagnozaByOznaka() {
-		String oznaka="OO";
-		ResponseEntity<List<Dijagnoza>>response=template.exchange("/dijagnoza/oznaka/"+oznaka , HttpMethod.GET,
-				null,new ParameterizedTypeReference<List<Dijagnoza>>() {});
-		
-		int statusCode=response.getStatusCode().value();
-		
-	
-		List<Dijagnoza>dijagnoze=response.getBody();
-		
-		assertEquals(200,statusCode);
-		assertNotNull(dijagnoze.get(0));
-		for(Dijagnoza d : dijagnoze) {
-			assertTrue(d.getOznaka().contains(oznaka));
-		}
-	}
+
 			
 
 }

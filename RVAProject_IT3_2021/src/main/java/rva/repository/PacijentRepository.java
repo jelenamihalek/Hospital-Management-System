@@ -16,7 +16,7 @@ public interface PacijentRepository extends JpaRepository<Pacijent,Integer>  {
 	List<Pacijent> findByZdrOsiguranjeEquals(boolean ZdrOsiguranje);
 	List<Pacijent> findByOdeljenje(Odeljenje odeljenje);
 	List<Pacijent> findByDijagnoza(Dijagnoza dijagnoza); 
-	List<Pacijent> findByIme(String ime);
-	List<Pacijent> findByPrezime(String prezime);
-	List<Pacijent> findByDatumRodjenja(Date datumRodjenja);
+	List<Pacijent> findByImeContainingIgnoreCase(String ime);
+	List<Pacijent> findByPrezimeContainingIgnoreCase(String prezime);
+	List<Pacijent> findByDatumRodjenjaAfter(Date datumRodjenja);
 }

@@ -17,7 +17,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 
-import rva.models.Bolnica;
 import rva.models.Odeljenje;
 
 @SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -165,11 +164,11 @@ class OdeljenjeControllerIntegrationTests {
 		}
 	}
 	
-	/*@Test
-	@Order(7)
-	void testGetOdeljenjeByOdeljenje() {
-		String lokacija ="treci";
-		ResponseEntity<List<Odeljenje>>response=template.exchange("/odeljenje/lokacija/"+lokacija , HttpMethod.GET,
+	@Test
+	@Order(8)
+	void testGetOdeljenjeByBolnica() {
+		int foreignKey=1;
+		ResponseEntity<List<Odeljenje>>response=template.exchange("/odeljenje/bolnica/"+foreignKey , HttpMethod.GET,
 				null,new ParameterizedTypeReference<List<Odeljenje>>() {});
 		
 		int statusCode=response.getStatusCode().value();
@@ -180,9 +179,9 @@ class OdeljenjeControllerIntegrationTests {
 		assertEquals(200,statusCode);
 		assertNotNull(odeljenja.get(0));
 		for(Odeljenje o:odeljenja) {
-		assertTrue(o.getLokacija().contains(lokacija));
-		}
-	}*/
+		assertTrue(o.getBolnica().getId()==foreignKey);
+	}
+	}
 	
 
 }

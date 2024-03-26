@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import rva.models.Bolnica;
-import rva.models.Dijagnoza;
 import rva.models.Odeljenje;
 
 @Repository

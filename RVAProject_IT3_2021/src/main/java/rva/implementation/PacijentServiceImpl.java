@@ -62,19 +62,19 @@ public class PacijentServiceImpl implements PacijentService {
 	@Override
 	public List<Pacijent> getByIme(String ime) {
 		// TODO Auto-generated method stub
-		return repo.findByIme(ime);
+		return repo.findByImeContainingIgnoreCase(ime);
 	}
 
 	@Override
 	public List<Pacijent> getByPrezime(String prezime) {
 		// TODO Auto-generated method stub
-		return repo.findByPrezime(prezime);
+		return repo.findByPrezimeContainingIgnoreCase(prezime);
 	}
 
 	@Override
 	public List<Pacijent> getByDatumRodjenja(Date datum) {
 		// TODO Auto-generated method stub
-		return repo.findByDatumRodjenja(datum);
+		return repo.findByDatumRodjenjaAfter(datum);
 	}
 
 	@Override

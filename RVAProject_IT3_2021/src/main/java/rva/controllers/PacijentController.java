@@ -54,7 +54,7 @@ public class PacijentController {
 	
 	
 	@GetMapping("/pacijent/zdrOsiguranje/{zdrOsiguranje}")
-	public ResponseEntity<?>getBolnicaByBudzet(@PathVariable boolean zdrOsiguranje){
+	public ResponseEntity<?>getPacijentByBudzet(@PathVariable boolean zdrOsiguranje){
 		List<Pacijent>pacijenti=service.getByZdrOsiguranje(true);
 		if(pacijenti.isEmpty()) {
 			return ResponseEntity.status(404).body("Resource with requested zdrOsiguranje: "+zdrOsiguranje+" does not exist!");
@@ -86,7 +86,7 @@ public class PacijentController {
 		
 	}
 	
-	@GetMapping("/pacijent/datumrodjenja/{datumrodjenja}")
+	@GetMapping("/pacijent/datumRodjenja/{datumRodjenja}")
 	public ResponseEntity<?>getPacijentByDatumRodjenja(@PathVariable Date datumrodjenja){
 		List<Pacijent>pacijenti=service.getByDatumRodjenja(datumrodjenja);
 		if(pacijenti.isEmpty()) {
