@@ -1,0 +1,52 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatListModule} from '@angular/material/list';
+import {MatGridListModule} from '@angular/material/grid-list';
+import {MatExpansionModule} from '@angular/material/expansion';
+import { BolnicaComponent } from './components/main/bolnica/bolnica.component';
+import { OdeljenjeComponent } from './components/main/odeljenje/odeljenje.component';
+import { DijagnozaComponent } from './components/main/dijagnoza/dijagnoza.component';
+import { PacijentComponent } from './components/main/pacijent/pacijent.component';
+import { HomeComponent } from './components/utility/home/home.component';
+import { AutorComponent } from './components/utility/autor/autor.component';
+import { AboutComponent } from './components/utility/about/about.component';
+import { HttpClientModule } from '@angular/common/http';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    BolnicaComponent,
+    OdeljenjeComponent,
+    DijagnozaComponent,
+    PacijentComponent,
+    HomeComponent,
+    AutorComponent,
+    AboutComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSidenavModule,
+    MatListModule,
+    MatGridListModule,
+    MatExpansionModule,
+    BrowserAnimationsModule,
+    HttpClientModule
+
+
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }

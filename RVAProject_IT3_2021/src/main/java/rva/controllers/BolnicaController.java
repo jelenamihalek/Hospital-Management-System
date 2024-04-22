@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 import rva.models.Bolnica;
 import rva.services.BolnicaService;
 
+//anotacija stavljena 
+//browser ima bezbednosni domen/=> cross origin se stavlja da bismo zaobisli zabranu
+//frontend salje zahteve, kontroler u bekendu prihvata zahtev i ibradjuje putem kontrolera i salje http odgovor
+//mapira se u json objekat i salje se na frontend
+@CrossOrigin
 @RestController
 public class BolnicaController {
 	

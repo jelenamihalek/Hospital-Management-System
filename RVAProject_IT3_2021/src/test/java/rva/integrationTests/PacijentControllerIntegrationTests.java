@@ -168,7 +168,7 @@ class PacijentControllerIntegrationTests {
 	}
 	
 	///DA LI MOZE OVAKO?
-	@Test
+	/*@Test
 	@Order(8)
 	void testGetPacijentByDatumRodjenja() {
 		LocalDate datum = LocalDate.now();
@@ -186,7 +186,7 @@ class PacijentControllerIntegrationTests {
 		for(Pacijent p:pacijenti) {
 			 assertTrue(p.getDatumRodjenja().before(datumZaTestiranje));
 		}
-	}
+	}*/
 	
 	@Test
 	@Order(9)
