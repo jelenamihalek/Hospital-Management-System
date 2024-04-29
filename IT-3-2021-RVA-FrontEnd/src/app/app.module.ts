@@ -20,6 +20,15 @@ import { HomeComponent } from './components/utility/home/home.component';
 import { AutorComponent } from './components/utility/autor/autor.component';
 import { AboutComponent } from './components/utility/about/about.component';
 import { HttpClientModule } from '@angular/common/http';
+import { MatTableModule } from '@angular/material/table';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { BolnicaDialogComponent } from './components/dialogs/bolnica-dialog/bolnica-dialog.component';
+
+import{MatSnackBarModule} from '@angular/material/snack-bar';
+import{MatDialogModule} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule} from '@angular/material/input';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -30,7 +39,8 @@ import { HttpClientModule } from '@angular/common/http';
     PacijentComponent,
     HomeComponent,
     AutorComponent,
-    AboutComponent
+    AboutComponent,
+    BolnicaDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -42,8 +52,14 @@ import { HttpClientModule } from '@angular/common/http';
     MatGridListModule,
     MatExpansionModule,
     BrowserAnimationsModule,
-    HttpClientModule
-
+    HttpClientModule,
+    MatTableModule,
+    MatToolbarModule,
+    MatSnackBarModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule
 
   ],
   providers: [],
