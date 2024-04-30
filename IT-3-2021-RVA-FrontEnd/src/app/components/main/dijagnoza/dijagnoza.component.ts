@@ -3,6 +3,8 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Subscription } from 'rxjs';
 import { Dijagnoza } from 'src/app/models/dijagnoza';
 import { DijagnozaService } from 'src/app/services/dijagnoza.service';
+import { DijagnozaDialogComponent } from '../../dialogs/dijagnoza-dialog/dijagnoza-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dijagnoza',
@@ -14,7 +16,9 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
   displayedColumns=['id','naziv','opis','oznaka','actions'];
   dataSource!:MatTableDataSource<Dijagnoza>;
   subscription!:Subscription;
-  constructor(private service:DijagnozaService){}
+  constructor(private service:DijagnozaService,
+    public dialog:MatDialog
+  ){}
   ngOnDestroy(): void {
    this.subscription.unsubscribe();
   }
@@ -34,4 +38,16 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
         console.log(error.name+' '+error.message)
       }
   }
+
+  public openDialog(flag:number,id?:number,naziv?:string,opis?:string,oznaka?:string){
+    const dialogRef=this.dialog.open(DijagnozaDialogComponent,{data:{id,naziv,opis,oznaka}});
+    dialogRef.componentInstance.flag=flag;
+    dialogRef.afterClosed().subscribe(
+    (result)=>{
+      if(result==1){
+        this.loadData();
+      }
+    }
+    );
+}
 }

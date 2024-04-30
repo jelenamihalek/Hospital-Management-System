@@ -1,0 +1,33 @@
+<div class="container">
+    <h3 mat-dialog-title *ngIf="flag == 1">Dodavanje odeljenja</h3>
+    <h3 mat-dialog-title *ngIf="flag == 2">Ažuriranje odeljenja: {{data.naziv}}</h3>
+    <h3 mat-dialog-title *ngIf="flag == 3">Brisanje odeljenja: {{data.naziv}}</h3>
+ <!--ngIF strukturalma komponenta prihvata boolean vrednost, ako je vrednost true element se prikazuje u tom stablu, a ako
+je false onda se ne prikazue=je-->
+    <form class="mat-dialog-content" #formControl="ngForm">
+       <div class="form">
+        <mat-form-field>
+            <input matInput placeholder="Naziv" name="Naziv" [disabled]="flag==3" [(ngModel)]="data.naziv" required />
+        </mat-form-field>
+       </div>
+ <!--ngModel [{}] to way data binding,omogucava uspostavljanje dvostrane veze izmedju html fajla i tss fajla, menjaje jedne menja i drugu
+komponentu-->
+       <div class="form">
+        <mat-form-field>
+            <input matInput placeholder="Lokacija" name="Lokacija" [disabled]="flag==3" [(ngModel)]="data.lokacija" required />
+        </mat-form-field>
+       </div>
+       <div class="form">
+        <mat-form-field>
+            <input matInput placeholder="Bolnica" name="Bolnica" [disabled]="flag==3" [(ngModel)]="data.bolnica" required />
+        </mat-form-field>
+       </div>
+    </form>
+
+    <div class="mat-dialog-actions">
+        <button matButton *ngIf="flag == 1" type="submit" mat-dialog-close="1" [disabled]="!formControl.valid" (click)="add()">Sačuvaj</button>
+        <button matButton *ngIf="flag == 2" type="submit" mat-dialog-close="1" [disabled]="!formControl.valid" (click)="update()">Modifikuj</button>
+        <button matButton *ngIf="flag == 3" mat-dialog-close="1" (click)="delete()">Obriši</button>
+        <button matButton (click)="cancel()">Poništi</button>
+    </div>
+</div>

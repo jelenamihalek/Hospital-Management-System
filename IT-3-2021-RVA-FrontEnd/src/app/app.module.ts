@@ -29,6 +29,9 @@ import{MatDialogModule} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule} from '@angular/material/input';
 import {FormsModule} from '@angular/forms';
+import { DijagnozaDialogComponent } from './components/dialogs/dijagnoza-dialog/dijagnoza-dialog.component';
+import { OdeljenjeDialogComponent } from './components/dialogs/odeljenje-dialog/odeljenje-dialog.component';
+import { PacijentDialogComponent } from './components/dialogs/pacijent-dialog/pacijent-dialog.component';
 
 @NgModule({
   declarations: [
@@ -40,7 +43,10 @@ import {FormsModule} from '@angular/forms';
     HomeComponent,
     AutorComponent,
     AboutComponent,
-    BolnicaDialogComponent
+    BolnicaDialogComponent,
+    DijagnozaDialogComponent,
+    OdeljenjeDialogComponent,
+    PacijentDialogComponent
   ],
   imports: [
     BrowserModule,
