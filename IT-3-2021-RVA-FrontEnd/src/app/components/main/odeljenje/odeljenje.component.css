@@ -10,14 +10,14 @@
   mat-header-cell:nth-child(2){
     display: flex;
     justify-content: center;
-    flex: 0 0 30%;
+    flex: 0 0 25%;
   } 
   
   mat-cell:nth-child(3),
   mat-header-cell:nth-child(3){
     display: flex;
     justify-content: center;
-    flex: 0 0 40%;
+    flex: 0 0 45%;
   } 
   
   mat-cell:nth-child(4),

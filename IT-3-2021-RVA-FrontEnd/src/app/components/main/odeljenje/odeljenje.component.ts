@@ -13,7 +13,7 @@ import { Bolnica } from 'src/app/models/bolnica';
   styleUrls: ['./odeljenje.component.css']
 })
 export class OdeljenjeComponent implements OnInit,OnDestroy {
-
+//niz stringova putem koga se predstavljaju kolona tabele
   displayedColumns=['id','naziv','lokacija','bolnica','actions'];
   dataSource!:MatTableDataSource<Odeljenje>;
   subscription!:Subscription;

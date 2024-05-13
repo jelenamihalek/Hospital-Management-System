@@ -8,14 +8,12 @@ import { Odeljenje } from '../models/odeljenje';
   providedIn: 'root'
 })
 export class OdeljenjeService {
-
+ // dependency injection
   constructor(private httpClient:HttpClient) { }
 
   public getAllOdeljenja():Observable<any>{
     return this.httpClient.get(`${ODELJENJE_URL}`);
   }
-
-  
   public addOdeljenje(odeljenje:Odeljenje):Observable<any>{
     return this.httpClient.post(`${ODELJENJE_URL}`,odeljenje);
   }

@@ -1,7 +1,9 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Bolnica } from 'src/app/models/bolnica';
 import { Odeljenje } from 'src/app/models/odeljenje';
+import { BolnicaService } from 'src/app/services/bolnica.service';
 import { OdeljenjeService } from 'src/app/services/odeljenje.service';
 
 @Component({
@@ -9,20 +11,35 @@ import { OdeljenjeService } from 'src/app/services/odeljenje.service';
   templateUrl: './odeljenje-dialog.component.html',
   styleUrls: ['./odeljenje-dialog.component.css']
 })
-export class OdeljenjeDialogComponent {
+export class OdeljenjeDialogComponent implements OnInit {
   flag!:number;
+  bolnice!:Bolnica[];
+//bolnica!:Bolnica;
+
   constructor(
     public snackBar:MatSnackBar,
     public dialogRef:MatDialogRef<Odeljenje>,
     @Inject(MAT_DIALOG_DATA) public data :Odeljenje,
-    public service:OdeljenjeService
+    public service:OdeljenjeService,
+    public bolnicaService:BolnicaService,
 
   ){}
+  ngOnInit(): void {
+   this.bolnicaService.getAllBolnice().subscribe(
+    (data)=>{
+      this.bolnice=data;
+    }
+   )
+  }
+
+  public compare(a:Bolnica,b:Bolnica){
+    return a.id==b.id;
+  }
 
   public add(){
     this.service.addOdeljenje(this.data).subscribe(
       (data)=>{
-        this.snackBar.open(`Uspesno dodata dijagnoza sa nazivom: ${this.data.naziv}`,'U redu',{duration:2500})
+        this.snackBar.open(`Uspesno dodato odeljenje sa nazivom: ${this.data.naziv}`,'U redu',{duration:2500})
       }
     ), (error:Error)=>{
       console.log(error.name+' '+error.message);
@@ -33,7 +50,7 @@ export class OdeljenjeDialogComponent {
   public update(){
     this.service.updateOdeljenje(this.data).subscribe(
       (data)=>{
-        this.snackBar.open(`Uspesno azurirana dijagnoza sa nazivom: ${data.naziv}`,`U redu`,{duration:2500})
+        this.snackBar.open(`Uspesno azurirano odeljenje sa nazivom: ${data.naziv}`,`U redu`,{duration:2500})
       }
     ), (error:Error)=>{
       console.log(error.name+' '+error.message);

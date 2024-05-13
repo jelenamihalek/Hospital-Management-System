@@ -29,10 +29,10 @@
           </button>
         </mat-header-cell>
         <mat-cell *matCellDef="let row; let i = index">
-          <button mat-icon-button color="primary" (click)="openDialog(2,row.id,row.naziv,row.lokacija,row.bolnica.naziv)">
+          <button mat-icon-button color="primary" (click)="openDialog(2,row.id,row.naziv,row.lokacija,row.bolnica)">
             <mat-icon color="primary" aria-label="Edit">edit</mat-icon>
           </button>
-          <button mat-icon-button color="primary" (click)="openDialog(2,row.id,row.naziv,row.lokacija,row.bolnica.naziv)"  >
+          <button mat-icon-button color="primary" (click)="openDialog(3,row.id,row.naziv,row.lokacija,row.bolnica)"  >
             <mat-icon color= "warn" aria-label="Delete">delete</mat-icon>
           </button>
         </mat-cell>

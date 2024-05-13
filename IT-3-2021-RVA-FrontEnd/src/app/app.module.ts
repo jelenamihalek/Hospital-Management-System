@@ -32,6 +32,10 @@ import {FormsModule} from '@angular/forms';
 import { DijagnozaDialogComponent } from './components/dialogs/dijagnoza-dialog/dijagnoza-dialog.component';
 import { OdeljenjeDialogComponent } from './components/dialogs/odeljenje-dialog/odeljenje-dialog.component';
 import { PacijentDialogComponent } from './components/dialogs/pacijent-dialog/pacijent-dialog.component';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import {MatSelectModule} from '@angular/material/select';
+import {MatCheckboxModule} from '@angular/material/checkbox'
 
 @NgModule({
   declarations: [
@@ -65,7 +69,13 @@ import { PacijentDialogComponent } from './components/dialogs/pacijent-dialog/pa
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    FormsModule
+    FormsModule,
+    MatDatepickerModule,
+    MatNativeDateModule ,
+    MatSelectModule,
+    MatCheckboxModule
+
+
 
   ],
   providers: [],
