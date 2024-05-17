@@ -14,7 +14,6 @@ import { OdeljenjeService } from 'src/app/services/odeljenje.service';
 export class OdeljenjeDialogComponent implements OnInit {
   flag!:number;
   bolnice!:Bolnica[];
-//bolnica!:Bolnica;
 
   constructor(
     public snackBar:MatSnackBar,

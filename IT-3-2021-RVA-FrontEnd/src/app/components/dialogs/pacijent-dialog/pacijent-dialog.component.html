@@ -1,1 +1,58 @@
-<p>pacijent-dialog works!</p>
+<div class="container">
+    <h3 mat-dialog-title *ngIf="flag == 1">Dodavanje pacijenta</h3>
+    <h3 mat-dialog-title *ngIf="flag == 2">Ažuriranje pacijenta: {{data.ime}}</h3>
+    <h3 mat-dialog-title *ngIf="flag == 3">Brisanje pacijenta: {{data.ime}}</h3>
+ <!--ngIF strukturalma komponenta prihvata boolean vrednost, ako je vrednost true element se prikazuje u tom stablu, a ako
+je false onda se ne prikazue=je-->
+    <form class="mat-dialog-content" #formControl="ngForm">
+       <div class="form">
+        <mat-form-field>
+            <input matInput placeholder="Ime" name="Ime" [disabled]="flag==3" [(ngModel)]="data.ime" required />
+        </mat-form-field>
+       </div>
+       <div class="form">
+        <mat-form-field>
+            <input matInput placeholder="Prezime" name="Prezime" [disabled]="flag==3" [(ngModel)]="data.prezime" required />
+        </mat-form-field>
+       </div>
+ <!--ngModel [{}] to way data binding,omogucava uspostavljanje dvostrane veze izmedju html fajla i tss fajla, menjaje jedne menja i drugu
+komponentu-->
+    <div class="form">
+        <mat-form-field>
+            <input matInput [matDatepicker]="datumRodjenja" placeholder="Datum rodjenja" 
+            name="Datum rodjenja" [disabled]="flag==3" [(ngModel)]="data.datumRodjenja" required />
+            <mat-datepicker-toggle matSuffix [for]="datumRodjenja"></mat-datepicker-toggle>
+            <mat-datepicker #datumRodjenja></mat-datepicker>
+        </mat-form-field>
+    </div>
+     <div class="form">
+                <mat-checkbox name="zdrOsiguranje" [disabled]="flag==3" [(ngModel)]="data.zdrOsiguranje">
+                    Zdravstveno osiguranje
+                </mat-checkbox>
+     </div>
+
+         <div class="form">
+        <mat-select [compareWith]="compareOdeljenje" placeholder="Odeljenje" name="Odeljenje" [disabled]="flag==3" [(ngModel)]="data.odeljenje" required>
+            <mat-option *ngFor="let odeljenje of odeljenja" [value]="odeljenje">
+                {{odeljenje.naziv}}
+            </mat-option>
+        </mat-select>
+       </div>
+
+       <div class="form">
+        <mat-select [compareWith]="compareDijagnoza" placeholder="Dijagnoza" name="Dijagnoza" [disabled]="flag==3" [(ngModel)]="data.dijagnoza" required>
+            <mat-option *ngFor="let dijagnoza of dijagnoze" [value]="dijagnoza">
+                {{dijagnoza.naziv}}
+            </mat-option>
+        </mat-select>
+       </div>
+
+    </form>
+
+    <div class="mat-dialog-actions">
+        <button matButton *ngIf="flag == 1" type="submit" mat-dialog-close="1" [disabled]="!formControl.valid" (click)="add()">Sačuvaj</button>
+        <button matButton *ngIf="flag == 2" type="submit" mat-dialog-close="1" [disabled]="!formControl.valid" (click)="update()">Modifikuj</button>
+        <button matButton *ngIf="flag == 3" mat-dialog-close="1" (click)="delete()">Obriši</button>
+        <button matButton (click)="cancel()">Poništi</button>
+    </div>
+</div>
