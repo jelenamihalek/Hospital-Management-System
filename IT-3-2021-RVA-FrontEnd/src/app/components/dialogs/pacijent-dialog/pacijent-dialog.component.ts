@@ -16,32 +16,23 @@ import { PacijentService } from 'src/app/services/pacijent.service';
 export class PacijentDialogComponent implements OnInit {
   flag!:number;
   odeljenja!:Odeljenje[];
-  dijagnoze!:Dijagnoza[];
+ 
 
   constructor(
     public snackBar:MatSnackBar,
     public dialogRef:MatDialogRef<Pacijent>,
     @Inject(MAT_DIALOG_DATA) public data :Pacijent,
     public service:PacijentService,
-    public odeljenjeService:OdeljenjeService,
-    public dijagnozaService:DijagnozaService
+    public odeljenjeService:OdeljenjeService
 
   ){}
   ngOnInit(): void {
-   this.dijagnozaService.getAllDijagnoze().subscribe(
-    (data)=>{
-      this.dijagnoze=data;
-    }
-   )
+  
    this.odeljenjeService.getAllOdeljenja().subscribe(
     (data)=>{
       this.odeljenja=data;
     }
    )
-  }
-
-  public compareDijagnoza(a:Dijagnoza,b:Dijagnoza){
-    return a.id==b.id;
   }
 
   public compareOdeljenje(a:Odeljenje,b:Odeljenje){

@@ -1,10 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription } from 'rxjs';
 import { Bolnica } from 'src/app/models/bolnica';
 import { BolnicaService } from 'src/app/services/bolnica.service';
 import { BolnicaDialogComponent } from '../../dialogs/bolnica-dialog/bolnica-dialog.component';
+import { MatSort } from '@angular/material/sort';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-bolnica',
@@ -17,6 +19,9 @@ export class BolnicaComponent implements OnInit,OnDestroy {
   dataSource!:MatTableDataSource<Bolnica>;
   subscription!:Subscription;
  //komponenta se unistava kada se u browseru prebacimo na drugu stanicu
+
+ @ViewChild(MatSort,{static:false}) sort!:MatSort;
+ @ViewChild(MatPaginator,{static:false}) paginator!:MatPaginator;
 
   constructor(private service:BolnicaService,
     public dialog:MatDialog
@@ -36,6 +41,8 @@ export class BolnicaComponent implements OnInit,OnDestroy {
         (data)=>{
         //  console.log(data);
         this.dataSource=new MatTableDataSource(data);
+        this.dataSource.sort=this.sort;
+        this.dataSource.paginator=this.paginator;
         }
       ),
       (error:Error)=>{
@@ -53,5 +60,12 @@ export class BolnicaComponent implements OnInit,OnDestroy {
         }
       }
       );
+  }
+
+  public applyFilter(filter:any){
+    filter=filter.target.value;
+    filter=filter.trim();
+    filter=filter.toLocaleLowerCase();
+    this.dataSource.filter=filter;
   }
 }

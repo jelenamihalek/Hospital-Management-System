@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { PACIJENT_URL } from '../constants';
+import { PACIJENT_BY_DIJAGNOZA, PACIJENT_URL } from '../constants';
 import { Pacijent } from '../models/pacijent';
 
 @Injectable({
@@ -24,5 +24,9 @@ export class PacijentService {
 
   public deletePacijent(pacijentId:number):Observable<any>{
     return this.httpClient.delete(`${PACIJENT_URL}/id/${pacijentId}`,{responseType:"text"});
+  }
+
+  public getAllPacijentiByDijagnoza(dijagnozaId:number):Observable<any>{
+    return this.httpClient.get(`${PACIJENT_BY_DIJAGNOZA}/${dijagnozaId}`);
   }
 }

@@ -35,7 +35,9 @@ import { PacijentDialogComponent } from './components/dialogs/pacijent-dialog/pa
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import {MatSelectModule} from '@angular/material/select';
-import {MatCheckboxModule} from '@angular/material/checkbox'
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatSortModule } from '@angular/material/sort';
+import {MatPaginatorModule} from '@angular/material/paginator'
 
 @NgModule({
   declarations: [
@@ -73,7 +75,9 @@ import {MatCheckboxModule} from '@angular/material/checkbox'
     MatDatepickerModule,
     MatNativeDateModule ,
     MatSelectModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatSortModule,
+    MatPaginatorModule
 
 
 

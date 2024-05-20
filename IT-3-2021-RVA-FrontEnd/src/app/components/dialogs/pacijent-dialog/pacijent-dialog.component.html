@@ -39,14 +39,6 @@ komponentu-->
         </mat-select>
        </div>
 
-       <div class="form">
-        <mat-select [compareWith]="compareDijagnoza" placeholder="Dijagnoza" name="Dijagnoza" [disabled]="flag==3" [(ngModel)]="data.dijagnoza" required>
-            <mat-option *ngFor="let dijagnoza of dijagnoze" [value]="dijagnoza">
-                {{dijagnoza.naziv}}
-            </mat-option>
-        </mat-select>
-       </div>
-
     </form>
 
     <div class="mat-dialog-actions">

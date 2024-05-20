@@ -16,6 +16,9 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
   displayedColumns=['id','naziv','opis','oznaka','actions'];
   dataSource!:MatTableDataSource<Dijagnoza>;
   subscription!:Subscription;
+
+  parentSelectedDijagnoza!:Dijagnoza;
+
   constructor(private service:DijagnozaService,
     public dialog:MatDialog
   ){}
@@ -49,5 +52,9 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
       }
     }
     );
+}
+
+public selectRow(row:Dijagnoza){
+  this.parentSelectedDijagnoza=row;
 }
 }
