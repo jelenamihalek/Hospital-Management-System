@@ -1,10 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription } from 'rxjs';
 import { Dijagnoza } from 'src/app/models/dijagnoza';
 import { DijagnozaService } from 'src/app/services/dijagnoza.service';
 import { DijagnozaDialogComponent } from '../../dialogs/dijagnoza-dialog/dijagnoza-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSort } from '@angular/material/sort';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-dijagnoza',
@@ -18,6 +20,9 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
   subscription!:Subscription;
 
   parentSelectedDijagnoza!:Dijagnoza;
+
+  @ViewChild(MatSort,{static:false}) sort!:MatSort;
+  @ViewChild(MatPaginator,{static:false}) paginator!:MatPaginator;
 
   constructor(private service:DijagnozaService,
     public dialog:MatDialog
@@ -35,6 +40,8 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
         (data)=>{
          // console.log(data);
          this.dataSource=new MatTableDataSource(data);
+         this.dataSource.sort=this.sort;
+         this.dataSource.paginator=this.paginator;
         }
       ),
       (error:Error)=>{
@@ -52,6 +59,13 @@ export class DijagnozaComponent implements OnInit,OnDestroy {
       }
     }
     );
+}
+
+public applyFilter(filter:any){
+    filter=filter.target.value;
+    filter=filter.trim();
+    filter=filter.toLocaleLowerCase();
+    this.dataSource.filter=filter;
 }
 
 public selectRow(row:Dijagnoza){

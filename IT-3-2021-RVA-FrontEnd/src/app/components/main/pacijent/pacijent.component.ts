@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription } from 'rxjs';
@@ -7,6 +7,8 @@ import { Odeljenje } from 'src/app/models/odeljenje';
 import { Pacijent } from 'src/app/models/pacijent';
 import { PacijentService } from 'src/app/services/pacijent.service';
 import { PacijentDialogComponent } from '../../dialogs/pacijent-dialog/pacijent-dialog.component';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-pacijent',
@@ -19,6 +21,9 @@ export class PacijentComponent implements OnInit,OnDestroy, OnChanges {
     dataSource!:MatTableDataSource<Pacijent>;
     subscription!:Subscription;
 
+    @ViewChild(MatSort,{static:false}) sort!:MatSort;
+    @ViewChild(MatPaginator,{static:false}) paginator!:MatPaginator;
+    
     @Input()
     childSelectedDijagnoza!:Dijagnoza;
 
@@ -40,6 +45,8 @@ export class PacijentComponent implements OnInit,OnDestroy, OnChanges {
           
           (data)=>{
            this.dataSource=new MatTableDataSource(data);
+           this.dataSource.sort=this.sort;
+           this.dataSource.paginator=this.paginator;
           }   
     
         ),
@@ -58,6 +65,13 @@ export class PacijentComponent implements OnInit,OnDestroy, OnChanges {
         }
       }
       );
+  }
+
+  public applyFilter(filter:any){
+    filter=filter.target.value;
+    filter=filter.trim();
+    filter=filter.toLocaleLowerCase();
+    this.dataSource.filter=filter;
   }
   }
   

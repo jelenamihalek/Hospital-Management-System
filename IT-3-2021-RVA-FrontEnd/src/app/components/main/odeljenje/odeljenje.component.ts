@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription } from 'rxjs';
@@ -6,6 +6,8 @@ import { Odeljenje } from 'src/app/models/odeljenje';
 import { OdeljenjeService } from 'src/app/services/odeljenje.service';
 import { OdeljenjeDialogComponent } from '../../dialogs/odeljenje-dialog/odeljenje-dialog.component';
 import { Bolnica } from 'src/app/models/bolnica';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-odeljenje',
@@ -17,6 +19,10 @@ export class OdeljenjeComponent implements OnInit,OnDestroy {
   displayedColumns=['id','naziv','lokacija','bolnica','actions'];
   dataSource!:MatTableDataSource<Odeljenje>;
   subscription!:Subscription;
+
+  @ViewChild(MatSort,{static:false}) sort!:MatSort;
+  @ViewChild(MatPaginator,{static:false}) paginator!:MatPaginator;
+  
   constructor(private service:OdeljenjeService,
     public dialog:MatDialog
   ){}
@@ -31,6 +37,8 @@ export class OdeljenjeComponent implements OnInit,OnDestroy {
         (data)=>{
         
          this.dataSource=new MatTableDataSource(data);
+         this.dataSource.sort=this.sort;
+         this.dataSource.paginator=this.paginator;
         }
       ),
       (error:Error)=>{
@@ -48,5 +56,11 @@ export class OdeljenjeComponent implements OnInit,OnDestroy {
       }
     }
     );
+}
+public applyFilter(filter:any){
+  filter=filter.target.value;
+  filter=filter.trim();
+  filter=filter.toLocaleLowerCase();
+  this.dataSource.filter=filter;
 }
 }

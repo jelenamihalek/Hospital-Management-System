@@ -1,1 +1,65 @@
-<p>autor works!</p>
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O autoru - Naša Aplikacija</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>O autoru</h1>
+        </div>
+    </header>
+    <main >
+       
+        <section id="author">
+            <div class="container">
+                <div class="author-info">
+                    <div class="author-photo">
+                        <img src="../../../../assets/jelena.jpg" alt="Vaša slika">
+                    </div>
+                    <div class="author-details">
+                        <h2>Vaše ime</h2>
+                        <p>Stručnjak za IT i zdravstvenu administraciju sa više od 10 godina iskustva u razvoju softverskih rešenja.</p>
+                        <h3><i class="fas fa-user-graduate"></i> Obrazovanje</h3>
+                        <ul>
+                            <li>Bachelor of Science in Computer Science, Univerzitet XYZ</li>
+                            <li>Master of Science in Health Informatics, Univerzitet ABC</li>
+                            <li>Fakultet tehničkih nauka, Univerzitet u Novom Sadu, treća godina</li>
+                        </ul>
+                        <h3><i class="fas fa-briefcase"></i> Iskustvo</h3>
+                        <ul>
+                            <li>Direktor razvoja, Naša Aplikacija (2020 - sada)</li>
+                            <li>Softverski inženjer, IT Kompanija (2015 - 2020)</li>
+                            <li>IT konsultant, Zdravstvena Organizacija (2010 - 2015)</li>
+                        </ul>
+                        <h3><i class="fas fa-tools"></i> Veštine</h3>
+                        <ul>
+                            <li>Programiranje: JavaScript, Angular, Python</li>
+                            <li>Upravljanje projektima</li>
+                            <li>Analiza podataka i izveštavanje</li>
+                            <li>Razvoj softverskih rešenja za zdravstveni sektor</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="nav-container">
+        <mat-nav-list class="nav-list">
+          <a mat-button routerLink="/home">Početna</a>
+          <a mat-button routerLink="/about">O nama</a>
+          <a mat-button routerLink="/autor">Autor</a>
+        </mat-nav-list>
+      </div>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Naša Aplikacija. Sva prava zadržana.</p>
+        </div>
+    </footer>
+</body>
+</html>
