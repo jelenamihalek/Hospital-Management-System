@@ -1,4 +1,20 @@
- 
+ .mat-cell{
+background-color:#4985ec;
+border-color: darkblue;
+color: white;
+ }
+ mat-cell{
+  background-color: #4985ec;
+  border-color: darkblue;
+  color: white;
+  font-weight: bold;
+   }
+ mat-header-cell{
+  background-color:#4985ec;
+  border-color: darkblue;
+  color: white;
+  font-weight: bold;
+   }
   mat-cell:nth-child(1),
   mat-header-cell:nth-child(1){
     display: flex;
@@ -36,22 +52,45 @@
   .filter-field{
     display: flex;
     justify-content: flex-end;
+  
     }
 
   .filter-field mat-form-field{
     margin: 20px 30px 0 0;
     color: white;
+ 
   }
   .title-center {
     margin: auto;
-    color: black;
+    color: white;
     font-family:Arial, Helvetica, sans-serif;
     font-weight: bold;
+    background-color:#4985ec;
+
+
+
+ 
   }
 
   mat-paginator {
     margin-top: 30px;
     color: white;
     font-size: large;
+    background-color: #4985ec;
+    border-color: #19066b;
+
   }
+
+  footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    margin-top: 200px;
+    padding: 50px;
+}
+
+footer p {
+    margin: 0;
+}
+
   

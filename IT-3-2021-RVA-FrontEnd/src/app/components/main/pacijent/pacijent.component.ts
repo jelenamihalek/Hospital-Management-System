@@ -58,6 +58,7 @@ export class PacijentComponent implements OnInit,OnDestroy, OnChanges {
     public openDialog(flag:number,id?:number,ime?:string,prezime?:string,zdrOsiguranje?:boolean,datumRodjenja?:Date,odeljenje?:Odeljenje){
       const dialogRef=this.dialog.open(PacijentDialogComponent,{data:{id,ime,prezime,zdrOsiguranje,datumRodjenja,odeljenje}});
       dialogRef.componentInstance.flag=flag;
+      dialogRef.componentInstance.data.dijagnoza = this.childSelectedDijagnoza;
       dialogRef.afterClosed().subscribe(
       (result)=>{
         if(result==1){

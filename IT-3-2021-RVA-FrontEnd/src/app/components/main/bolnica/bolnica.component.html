@@ -1,5 +1,5 @@
 
-<mat-toolbar color="accent">
+<mat-toolbar  class="title-center">
     <span class="title-center">Bolnica</span>
   </mat-toolbar>
   
@@ -15,7 +15,7 @@
         <mat-cell *matCellDef="let row">{{ row.naziv }}</mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="id">
+      <ng-container matColumnDef="id" >
         <mat-header-cell mat-sort-header *matHeaderCellDef>ID</mat-header-cell>
         <mat-cell *matCellDef="let row">{{ row.id }}</mat-cell>
       </ng-container>
@@ -54,4 +54,11 @@
     <mat-paginator [length]="10" [pageSize]="3" [pageSizeOptions]="[3,6,9,12]">
       
     </mat-paginator>
+   
   </div>
+
+  <footer>
+    <div class="container">
+        <p>&copy; 2024 Naša Aplikacija. Sva prava zadržana.</p>
+    </div>
+</footer>

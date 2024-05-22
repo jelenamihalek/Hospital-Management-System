@@ -1,6 +1,7 @@
 .container {
     display: flex;
     flex-basis: column;
+    background-color: blue;
   }
 
   .example-container {
@@ -11,6 +12,14 @@
     right: 0;
     border: 1px solid black;
     cursor: pointer;
+
+    
+    background-color: #7aa4f0;
+
+
+  }
+  .pozadina{
+    background-color: #7aa4f0;
   }
 
   .example-button-row {

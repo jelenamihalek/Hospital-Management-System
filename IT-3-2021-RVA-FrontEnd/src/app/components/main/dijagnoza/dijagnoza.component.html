@@ -1,5 +1,5 @@
 
-<mat-toolbar color="accent">
+<mat-toolbar class="title-center" >
     <span class="title-center">Dijagnoza</span>
   </mat-toolbar>
   
@@ -50,7 +50,7 @@
       </mat-row>
     </mat-table>
 
-    <mat-paginator [length]="10" [pageSize]="3" [pageSizeOptions]="[3,6,9,12]">
+    <mat-paginator [length]="10" [pageSize]="3" [pageSizeOptions]="[3,6,9,12]" style="margin-bottom: 30px;">
       
     </mat-paginator>
   </div>
@@ -61,4 +61,10 @@
 
     </app-pacijent>
   </div>
+
+  <footer>
+    <div class="container">
+        <p>&copy; 2024 Naša Aplikacija. Sva prava zadržana.</p>
+    </div>
+</footer>
 

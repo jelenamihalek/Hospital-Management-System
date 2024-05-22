@@ -6,6 +6,8 @@
     align-items: center;
     padding: 32px ;
     gap: 16px;
+
+    background-color:#4985ec;
   }
   
   form{

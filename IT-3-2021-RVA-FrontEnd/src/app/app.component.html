@@ -1,44 +1,44 @@
 <mat-sidenav-container class="example-container">
-  <mat-sidenav mode="over" [fixedInViewport]="true" opened mode="side">
-    <mat-accordion>
+  <mat-sidenav class="pozadina" mode="over" [fixedInViewport]="true" opened mode="side">
+    <mat-accordion class="pozadina">
       <a mat-button routerLink="/home" style="text-align: center">
-        <mat-icon>home</mat-icon>
+        <mat-icon style="color: white ;">home</mat-icon>
       </a>
-      <mat-expansion-panel>
+      <mat-expansion-panel class="pozadina">
         <mat-expansion-panel-header>
-          <mat-panel-title> Aplikacija </mat-panel-title>
-          <mat-panel-description>
+          <mat-panel-title style="color: white ;"> Aplikacija </mat-panel-title>
+          <mat-panel-description style="color: white ;">
             Aplikacija za vodjenje evidencije o bolnicama
           </mat-panel-description>
         </mat-expansion-panel-header>
         <mat-nav-list>
-          <a mat-raised-button routerLink="/bolnica" style="background-color: green;">Bolnica</a>
+          <a mat-raised-button routerLink="/bolnica" style="background-color:#4985ec; color: white">Bolnica</a>
         </mat-nav-list>
         <mat-nav-list>
-          <a mat-raised-button routerLink="/dijagnoza" style="background-color: orange;">Dijagnoza</a>
+          <a mat-raised-button routerLink="/dijagnoza" style="background-color: #4985ec;  color: white">Dijagnoza</a>
         </mat-nav-list>
         <mat-nav-list>
-          <a mat-raised-button routerLink="/odeljenje" style="background-color: purple;"
+          <a mat-raised-button routerLink="/odeljenje" style="background-color: #4985ec;  color: white"
             >Odeljenje</a
           >
         </mat-nav-list>
       </mat-expansion-panel>
-      <mat-expansion-panel>
+      <mat-expansion-panel class="pozadina">
         <mat-expansion-panel-header>
-          <mat-panel-title style="text-align: left"
+          <mat-panel-title style="text-align: left; color: white;"
             >Informacije</mat-panel-title>
-          <mat-panel-description>
+          <mat-panel-description style="color: white ;">
             Osnovne informacije o aplikaciji
           </mat-panel-description>
         </mat-expansion-panel-header>
         <mat-nav-list>
-          <a mat-button routerLink="/about">O nama</a>
+          <a mat-button routerLink="/about" style="background-color: #4985ec;  color: white">O nama</a>
         </mat-nav-list>
         <mat-nav-list>
-          <a mat-button routerLink="/autor">Autor</a>
+          <a mat-button routerLink="/autor" style="background-color: #4985ec;  color: white">Autor</a>
         </mat-nav-list>
         <mat-nav-list>
-          <a mat-button routerLink="/home">Pocetna</a>
+          <a mat-button routerLink="/home" style="background-color: #4985ec; color: white;" >Pocetna</a>
         </mat-nav-list>
       </mat-expansion-panel>
     </mat-accordion>
